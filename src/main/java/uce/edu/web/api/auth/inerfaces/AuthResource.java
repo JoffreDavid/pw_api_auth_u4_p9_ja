@@ -4,27 +4,35 @@ import java.time.Instant;
 import java.util.Set;
 
 import io.smallrye.jwt.build.Jwt;
+import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
+import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
+import jakarta.ws.rs.core.MediaType;
+import uce.edu.web.api.auth.application.UsuarioService;
 
+@Path("/usuarios")
 public class AuthResource {
     
-
+    
+    @Inject
+    private UsuarioService usuarioService;
+    
+    
     @GET
     @Path("/token")
+    @Produces(MediaType.APPLICATION_JSON)
     public TokenResponse token(
             @QueryParam("user")  String user,
             @QueryParam("password")  String password){
                 //donde se compara el password y el usuario contra la base
 
                 //TAREA
-                
-            boolean ok= true;
-            String role= "admin";
-            if(ok){
-           
-    
+            
+            String role = usuarioService.validarUsuario(user, password);
+
+        if(role != null){
         String issuer = "matricula-auth";
         long ttl = 3600;
  
